@@ -21,8 +21,22 @@ struct AmbientFlags {
     return Flag().load(std::memory_order_relaxed);
   }
 
+  // ICE, Invoke and proxy-call handlers clear only their own thread's queue
+  // when destroyed instead of locking every thread's queue, and Send waits on
+  // an Event. Off by default; independent of MessageExecutionOptimization.
+  static void SetLocalQueueClear(bool enabled) {
+    LocalQueueClearFlag().store(enabled, std::memory_order_relaxed);
+  }
+  static bool LocalQueueClear() {
+    return LocalQueueClearFlag().load(std::memory_order_relaxed);
+  }
+
  private:
   static std::atomic<bool>& Flag() {
+    static std::atomic<bool> f{false};
+    return f;
+  }
+  static std::atomic<bool>& LocalQueueClearFlag() {
     static std::atomic<bool> f{false};
     return f;
   }

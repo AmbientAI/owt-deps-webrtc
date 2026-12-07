@@ -879,7 +879,7 @@ void Thread::Send(const Location& posted_from,
 
   // With the flag on, wait on an Event instead: AutoThread builds a Thread and
   // a socket server per call, and clears every thread's queue when destroyed.
-  const bool event_wait = webrtc::AmbientFlags::MessageExecutionOptimization();
+  const bool event_wait = webrtc::AmbientFlags::LocalQueueClear();
   std::unique_ptr<AutoThread> auto_thread;
   // CurrentThread, not Current: Current wraps an unwrapped main thread for good.
   Thread* current_thread = ThreadManager::Instance()->CurrentThread();
@@ -947,8 +947,8 @@ void Thread::InvokeInternal(const Location& posted_from,
    public:
     // Send returns only after the message has run, so none is left queued.
     explicit FunctorMessageHandler(rtc::FunctionView<void()> functor)
-        : MessageHandler(/*auto_cleanup=*/!webrtc::AmbientFlags::
-                             MessageExecutionOptimization()),
+        : MessageHandler(
+              /*auto_cleanup=*/!webrtc::AmbientFlags::LocalQueueClear()),
           functor_(functor) {}
     void OnMessage(Message* msg) override { functor_(); }
 

@@ -122,7 +122,7 @@ Port::Port(rtc::Thread* thread,
            const std::string& username_fragment,
            const std::string& password)
     : rtc::MessageHandler(
-          /*auto_cleanup=*/!webrtc::AmbientFlags::MessageExecutionOptimization()),
+          /*auto_cleanup=*/!webrtc::AmbientFlags::LocalQueueClear()),
       thread_(thread),
       factory_(factory),
       type_(type),
@@ -152,7 +152,7 @@ Port::Port(rtc::Thread* thread,
            const std::string& username_fragment,
            const std::string& password)
     : rtc::MessageHandler(
-          /*auto_cleanup=*/!webrtc::AmbientFlags::MessageExecutionOptimization()),
+          /*auto_cleanup=*/!webrtc::AmbientFlags::LocalQueueClear()),
       thread_(thread),
       factory_(factory),
       type_(type),

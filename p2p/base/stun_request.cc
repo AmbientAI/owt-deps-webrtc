@@ -181,7 +181,7 @@ bool StunRequestManager::CheckResponse(const char* data, size_t size) {
 
 StunRequest::StunRequest()
     : rtc::MessageHandler(
-          /*auto_cleanup=*/!webrtc::AmbientFlags::MessageExecutionOptimization()),
+          /*auto_cleanup=*/!webrtc::AmbientFlags::LocalQueueClear()),
       count_(0),
       timeout_(false),
       manager_(0),
@@ -194,7 +194,7 @@ StunRequest::StunRequest()
 
 StunRequest::StunRequest(StunMessage* request)
     : rtc::MessageHandler(
-          /*auto_cleanup=*/!webrtc::AmbientFlags::MessageExecutionOptimization()),
+          /*auto_cleanup=*/!webrtc::AmbientFlags::LocalQueueClear()),
       count_(0),
       timeout_(false),
       manager_(0),
