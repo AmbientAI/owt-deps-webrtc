@@ -122,7 +122,7 @@ class MethodCall : public rtc::Message, public rtc::MessageHandler {
   // Never posted: SynchronousMethodCall calls OnMessage directly.
   MethodCall(C* c, Method m, Args&&... args)
       : rtc::MessageHandler(
-            /*auto_cleanup=*/!AmbientFlags::MessageExecutionOptimization()),
+            /*auto_cleanup=*/!AmbientFlags::LocalQueueClear()),
         c_(c),
         m_(m),
         args_(std::forward_as_tuple(std::forward<Args>(args)...)) {}
@@ -153,7 +153,7 @@ class ConstMethodCall : public rtc::Message, public rtc::MessageHandler {
   // Never posted: SynchronousMethodCall calls OnMessage directly.
   ConstMethodCall(const C* c, Method m, Args&&... args)
       : rtc::MessageHandler(
-            /*auto_cleanup=*/!AmbientFlags::MessageExecutionOptimization()),
+            /*auto_cleanup=*/!AmbientFlags::LocalQueueClear()),
         c_(c),
         m_(m),
         args_(std::forward_as_tuple(std::forward<Args>(args)...)) {}

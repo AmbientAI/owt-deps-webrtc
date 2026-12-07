@@ -1218,7 +1218,7 @@ AllocationSequence::AllocationSequence(BasicPortAllocatorSession* session,
                                        PortConfiguration* config,
                                        uint32_t flags)
     : rtc::MessageHandler(
-          /*auto_cleanup=*/!webrtc::AmbientFlags::MessageExecutionOptimization()),
+          /*auto_cleanup=*/!webrtc::AmbientFlags::LocalQueueClear()),
       session_(session),
       network_(network),
       config_(config),

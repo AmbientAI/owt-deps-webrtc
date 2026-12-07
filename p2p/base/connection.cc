@@ -284,7 +284,7 @@ Connection::Connection(Port* port,
                        size_t index,
                        const Candidate& remote_candidate)
     : rtc::MessageHandler(
-          /*auto_cleanup=*/!webrtc::AmbientFlags::MessageExecutionOptimization()),
+          /*auto_cleanup=*/!webrtc::AmbientFlags::LocalQueueClear()),
       id_(rtc::CreateRandomId()),
       port_(port),
       local_candidate_index_(index),
